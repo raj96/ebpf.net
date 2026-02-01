@@ -73,6 +73,7 @@ SEC("tc")
 int tc_port_block(struct __sk_buff *s) {
     struct meta *m = (struct meta *)(long)s->data_meta;
     if ((void *)(m + 1) > (void *)(long)s->data) {
+        // If reading the metadata was not possible, just let it pass
         return TC_ACT_OK;
     }
     if (m->block) {
