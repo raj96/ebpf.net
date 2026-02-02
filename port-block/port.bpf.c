@@ -36,6 +36,7 @@ int xdp_port_block_mark(struct xdp_md *ctx) {
         return XDP_ABORTED;
     }
 
+    // Since ip->protocol is 1 byte, endian-ness does not matter, and hence no call to bpf_ntohs
     if (ip->protocol != IPPROTO_TCP) {
 //        bpf_printk("[xdp_port_block_mark] Not a TCP packet: %X != %X", ip->protocol, IPPROTO_TCP);
         return XDP_PASS;
